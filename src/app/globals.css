@@ -1,29 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #09090b;
-  --bg-charcoal: #121216;
-  --bg-elevated: #19191f;
-  --bg-ivory: #f5f0e6;
-  --bg-ivory-surface: #ece5d8;
+  --bg-obsidian: #0b0b0e;
+  --bg-charcoal: #141418;
+  --bg-elevated: #1b1b21;
+  --bg-ivory: #faf7f0;
+  --bg-pure: #ffffff;
 
   --text-ivory: #faf7f0;
   --text-alabaster: #d8d2c5;
   --text-muted-dark: #9d9689;
-  --text-obsidian: #111115;
-  --text-charcoal-ink: #383530;
+  --text-obsidian: #151412;
+  --text-bronze: #5e5136;
 
-  --gold-champagne: #d2b47a;
-  --gold-bright: #e7cfa0;
-  --gold-deep: #8b6d38;
+  --gold-heritage: #e2b84b;
+  --gold-champagne: #d4ab48;
+  --gold-bright: #f0ce76;
+  --gold-deep: #9d7a24;
 
-  --border-gold: rgba(210, 180, 122, 0.22);
-  --border-gold-strong: rgba(210, 180, 122, 0.48);
-  --border-ivory-dark: rgba(17, 17, 21, 0.14);
+  --border-gold: rgba(212, 171, 72, 0.28);
+  --border-gold-strong: rgba(212, 171, 72, 0.62);
 }
 
 @theme inline {
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-tinos), var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-cormorant), var(--font-tinos), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
 }
@@ -31,7 +32,7 @@
 html {
   background-color: var(--bg-obsidian);
   color: var(--text-ivory);
-  scroll-padding-top: 92px;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -44,17 +45,15 @@ body {
 }
 
 ::selection {
-  background-color: rgba(210, 180, 122, 0.28);
-  color: #faf7f0;
+  background-color: rgba(226, 184, 75, 0.3);
+  color: #ffffff;
 }
 
-/* Accessible focus indicator */
 :where(a:any-link, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
   outline: 2px solid var(--gold-bright);
   outline-offset: 3px;
 }
 
-/* Visually hidden utility keeping AT visibility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -67,26 +66,119 @@ body {
   white-space: nowrap !important;
 }
 
-/* Skip link reveal */
 .skip-link {
   position: fixed;
   top: 12px;
   left: 12px;
   z-index: 9999;
   padding: 0.75rem 1.25rem;
-  background: var(--gold-champagne);
+  background: var(--gold-heritage);
   color: var(--bg-obsidian);
   font-weight: 600;
   font-size: 0.875rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  border-radius: 2px;
+}
+
+/* Signature 248634 Checkered Architectural Border Patterns */
+.chess-strip-obsidian {
+  height: 12px;
+  width: 100%;
+  background-color: #0b0b0e;
+  background-image:
+    linear-gradient(45deg, #d4ab48 25%, transparent 25%),
+    linear-gradient(-45deg, #d4ab48 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d4ab48 75%),
+    linear-gradient(-45deg, transparent 75%, #d4ab48 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+.chess-strip-ivory {
+  height: 10px;
+  width: 100%;
+  background-color: #d4ab48;
+  background-image:
+    linear-gradient(45deg, #faf7f0 25%, transparent 25%),
+    linear-gradient(-45deg, #faf7f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #faf7f0 75%),
+    linear-gradient(-45deg, transparent 75%, #faf7f0 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+}
+
+/* Signature 248634 Triangle Accent Divider */
+.gold-top-notch {
+  position: relative;
+  border-top: 8px solid #d4ab48;
+}
+
+.gold-top-notch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 9px solid #d4ab48;
+}
+
+/* Sharp Square Architectural Buttons inspired by 248634 */
+.btn-template-ivory {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.875rem 1.5rem;
+  background-color: #ffffff;
+  color: #a67f22;
+  border-bottom: 5px solid #b58d2c;
+  font-family: var(--font-tinos), Georgia, serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+}
+
+.btn-template-ivory:hover {
+  background-color: #0b0b0e;
+  color: #f0ce76;
+  border-bottom-color: #f0ce76;
+}
+
+.btn-template-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.875rem 1.5rem;
+  background-color: #d4ab48;
+  color: #0b0b0e;
+  border-bottom: 5px solid #9d7a24;
+  font-family: var(--font-tinos), Georgia, serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-template-gold:hover {
+  background-color: #0b0b0e;
+  color: #f0ce76;
+  border-bottom-color: #d4ab48;
 }
 
 /* Validation styling strictly after user interaction (:user-invalid) */
 .luxury-field :is(:user-invalid, .user-invalid-fallback) {
-  border-color: #e06c64 !important;
-  background-color: rgba(224, 108, 100, 0.08) !important;
+  border-color: #d9534f !important;
+  background-color: rgba(217, 83, 79, 0.08) !important;
 }
 
 .luxury-field :is(:user-invalid, .user-invalid-fallback) ~ .field-error {
@@ -94,7 +186,7 @@ body {
 }
 
 .luxury-field :user-valid {
-  border-color: rgba(210, 180, 122, 0.55);
+  border-color: rgba(212, 171, 72, 0.75);
 }
 
 .field-error {
@@ -109,7 +201,6 @@ body {
 /* Native top-layer Navigation Drawer */
 .nav-drawer {
   --drawer-width: min(22rem, 86dvw, 100dvw - 20px);
-  --drawer-backdrop: 0;
   inset: 0;
   width: auto;
   height: auto;
@@ -132,14 +223,14 @@ body {
   height: 100svh;
   margin-left: auto;
   background: #0d0d11;
-  border-left: 1px solid var(--border-gold);
+  border-left: 2px solid #d4ab48;
   color: var(--text-ivory);
   overflow-y: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .nav-drawer[open] .nav-drawer-sheet {
-    animation: drawerSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: drawerSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 }
 
@@ -154,40 +245,8 @@ body {
   }
 }
 
-/* Subtle metallic champagne rule */
-.hairline-gold {
-  background: linear-gradient(
-    90deg,
-    rgba(210, 180, 122, 0) 0%,
-    rgba(210, 180, 122, 0.65) 50%,
-    rgba(210, 180, 122, 0) 100%
-  );
-  height: 1px;
-}
-
-/* Subtle luxury sheen animation opt-in */
 @media (prefers-reduced-motion: reduce) {
   .swami-preloader {
     display: none !important;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-cue-line {
-    animation: scrollCuePulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  }
-}
-
-@keyframes scrollCuePulse {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(110%);
-    opacity: 0;
   }
 }

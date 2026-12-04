@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope, IBM_Plex_Mono } from "next/font/google";
+import { Tinos, Cormorant_Garamond, Manrope, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { BRAND } from "@/data/travelData";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
@@ -7,6 +7,14 @@ import { Preloader } from "@/components/Preloader";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MobileWhatsAppBar } from "@/components/MobileWhatsAppBar";
+
+const tinos = Tinos({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-tinos",
+  display: "swap",
+});
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -33,7 +41,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#09090B",
+  themeColor: "#0B0B0E",
 };
 
 export const metadata: Metadata = {
@@ -68,7 +76,7 @@ export const metadata: Metadata = {
         url: "/images/hero-konkan-suv.jpg",
         width: 1408,
         height: 768,
-        alt: "Luxury SUV driving along the scenic Konkan coastal highway",
+        alt: "Luxury black SUV driving along the scenic Konkan coastal highway",
       },
     ],
   },
@@ -133,7 +141,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
+      className={`${tinos.variable} ${cormorant.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <script
@@ -141,7 +149,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
       </head>
-      <body className="min-h-screen bg-[#09090B] text-[#FAF7F0] antialiased selection:bg-[#D2B47A]/30">
+      <body className="min-h-screen bg-[#0B0B0E] text-[#FAF7F0] antialiased selection:bg-[#E2B84B]/30">
         <a href="#main-content" className="skip-link visually-hidden">
           Skip to main content
         </a>

@@ -64,11 +64,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
 
   const formRef = useRef<HTMLFormElement>(null);
 
-  const todayMin = useSyncExternalStore(
-    emptySubscribe,
-    getClientTodayDate,
-    () => ""
-  );
+  const todayMin = useSyncExternalStore(emptySubscribe, getClientTodayDate, () => "");
 
   if (prefill !== prevPrefill) {
     setPrevPrefill(prefill);
@@ -93,7 +89,6 @@ export function BookingSection({ prefill }: BookingSectionProps) {
         .split(/\s+/)
         .filter((id) => id && id !== errorId);
       if (showInvalid || isNativeInvalid) {
-        // Only link error text in aria-describedby when invalid state is shown
         if (showInvalid) baseIds.push(errorId);
       }
       if (baseIds.length > 0) {
@@ -118,9 +113,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
     ) as HTMLInputElement | null;
     if (returnInput) {
       if (nextReturn && nextTravel && nextReturn < nextTravel) {
-        returnInput.setCustomValidity(
-          "Return date must be on or after the travel date."
-        );
+        returnInput.setCustomValidity("Return date must be on or after the travel date.");
       } else {
         returnInput.setCustomValidity("");
       }
@@ -139,7 +132,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
       errors.passengerCount = msg;
       paxInput?.setCustomValidity(msg);
     } else if (count > maxCap) {
-      const msg = `Selected vehicle accommodates up to ${maxCap} passengers (plus driver).`;
+      const msg = `Selected vehicle seats up to ${maxCap} passengers (plus driver).`;
       errors.passengerCount = msg;
       paxInput?.setCustomValidity(msg);
     } else {
@@ -156,7 +149,6 @@ export function BookingSection({ prefill }: BookingSectionProps) {
     validateAndSyncDates(travelDate, returnDate);
     validatePassengerCapacity(passengerCount, selectedVehicleObj.maxPassengers);
 
-    // Trigger native constraint check and move focus to first invalid field
     if (!form.checkValidity()) {
       const controls = Array.from(form.elements) as (
         | HTMLInputElement
@@ -181,7 +173,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
         }
       }
       firstInvalid?.focus();
-      setLiveStatus("Please review highlighted booking details before sending to WhatsApp.");
+      setLiveStatus("Please review highlighted booking fields before sending to WhatsApp.");
       return;
     }
 
@@ -198,7 +190,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
     const url = buildWhatsAppUrl(message);
     setSubmittedMessage(message);
     setSubmittedUrl(url);
-    setLiveStatus("Booking details prepared. Opening WhatsApp concierge.");
+    setLiveStatus("Booking details ready. Opening WhatsApp concierge.");
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -206,47 +198,35 @@ export function BookingSection({ prefill }: BookingSectionProps) {
     <section
       id="booking"
       aria-labelledby="booking-heading"
-      className="relative bg-[#121216] py-20 sm:py-28 border-t border-[#D2B47A]/20"
+      className="relative bg-[#141418] text-[#FAF7F0] py-20 sm:py-24 border-t border-[#D4AB48]/30"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left Concierge Info & Live Message Preview */}
+          {/* Left Dispatch Pass Preview */}
           <div className="lg:col-span-5 space-y-6">
-            <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#D2B47A]">
-              05 · Instant WhatsApp Dispatch
+            <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#D4AB48]">
+              05 · WhatsApp Booking Concierge
             </p>
             <h2
               id="booking-heading"
-              className="font-serif text-3xl sm:text-5xl font-medium leading-tight text-[#FAF7F0]"
+              className="font-serif uppercase tracking-[-0.03em] leading-[0.88] text-[#FFFFFF]"
             >
-              Reserve Your Journey{" "}
-              <span className="italic text-[#E7CFA0] font-normal">Directly</span>
+              <span className="block text-4xl sm:text-5xl font-normal">BOOK YOUR</span>
+              <span className="block text-2xl sm:text-3xl font-normal text-[#D4AB48] mt-1">
+                JOURNEY
+              </span>
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-[#D8D2C5]">
-              Configure your pickup, drop destination, dates, passenger count, and preferred
-              vehicle below. Submitting formats your complete itinerary and opens a direct
-              WhatsApp conversation with{" "}
-              <span className="font-medium text-[#FAF7F0]">{BRAND.name}</span> at{" "}
-              <span className="font-mono text-[#E7CFA0]">{BRAND.phoneDisplay}</span>.
+              Enter your route, travel dates, vehicle, and passenger count. On submission,
+              all selected trip details are sent directly to{" "}
+              <span className="font-semibold text-[#FFFFFF]">{BRAND.name}</span> on
+              WhatsApp (<span className="font-mono text-[#F0CE76]">{BRAND.phoneDisplay}</span>).
             </p>
 
-            {/* Transparent Booking Notice */}
-            <div className="border-l-2 border-[#D2B47A] bg-[#09090B]/70 p-5 space-y-2 text-xs leading-relaxed text-[#D8D2C5]">
-              <p className="font-mono uppercase tracking-[0.16em] text-[#E7CFA0]">
-                Direct Personal Coordination
-              </p>
-              <p>
-                We do not take online card payments or automated mock bookings on this
-                website. Every trip is confirmed personally by our Shringartali dispatch desk
-                via WhatsApp or phone call.
-              </p>
-            </div>
-
-            {/* Live Message Preview Box */}
-            <div className="border border-[#D2B47A]/25 bg-[#09090B] p-5 space-y-3">
+            <div className="gold-top-notch bg-[#0B0B0E] p-6 space-y-3">
               <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D2B47A]">
-                  WhatsApp Enquiry Preview
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4AB48]">
+                  Live Dispatch Preview
                 </span>
                 <span className="font-mono text-[11px] text-[#9D9689]">
                   {BRAND.phoneDisplay}
@@ -254,8 +234,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
               </div>
               <div className="space-y-1.5 font-mono text-xs text-[#D8D2C5]">
                 <p>
-                  <span className="text-[#9D9689]">Name:</span>{" "}
-                  {customerName || "—"}
+                  <span className="text-[#9D9689]">Name:</span> {customerName || "—"}
                 </p>
                 <p>
                   <span className="text-[#9D9689]">Route:</span>{" "}
@@ -264,22 +243,25 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                 <p>
                   <span className="text-[#9D9689]">Dates:</span>{" "}
                   {travelDate || "Select date"}{" "}
-                  {returnDate ? `to ${returnDate}` : "(Return optional)"}
+                  {returnDate ? `to ${returnDate}` : "(One-way / optional return)"}
                 </p>
                 <p>
-                  <span className="text-[#9D9689]">Vehicle:</span>{" "}
-                  {vehicle}
+                  <span className="text-[#9D9689]">Vehicle:</span> {vehicle}
                 </p>
                 <p>
-                  <span className="text-[#9D9689]">Passengers:</span>{" "}
-                  {passengerCount || "—"}
+                  <span className="text-[#9D9689]">Passengers:</span> {passengerCount || "—"}
                 </p>
               </div>
             </div>
+
+            <div className="border-l-4 border-[#D4AB48] bg-[#0B0B0E]/80 p-4 text-xs leading-relaxed text-[#D8D2C5]">
+              No fake online payments or simulated confirmations — every booking is personally
+              coordinated directly via WhatsApp or phone call.
+            </div>
           </div>
 
-          {/* Right Interactive Validated Form */}
-          <div className="lg:col-span-7 border border-[#D2B47A]/30 bg-[#09090B] p-6 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+          {/* Right Form matching Template Sharp Geometry */}
+          <div className="lg:col-span-7 gold-top-notch bg-[#0B0B0E] p-6 sm:p-10 shadow-[0_20px_55px_rgba(0,0,0,0.45)]">
             <div aria-live="polite" className="visually-hidden">
               {liveStatus}
             </div>
@@ -292,13 +274,12 @@ export function BookingSection({ prefill }: BookingSectionProps) {
               className="space-y-6"
             >
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                {/* Customer Name */}
                 <div className="luxury-field sm:col-span-2 flex flex-col">
                   <label
                     htmlFor="booking-name"
-                    className="mb-2 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#E7CFA0]"
+                    className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F0CE76]"
                   >
-                    <User className="h-3.5 w-3.5 text-[#D2B47A]" aria-hidden="true" />
+                    <User className="h-3.5 w-3.5 text-[#D4AB48]" aria-hidden="true" />
                     <span>
                       Customer Name <span aria-hidden="true">*</span>
                     </span>
@@ -319,7 +300,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       syncAriaForElement(e.currentTarget);
                     }}
                     onBlur={(e) => syncAriaForElement(e.currentTarget)}
-                    className="min-h-[48px] w-full border border-[#D2B47A]/30 bg-[#121216] px-4 py-3 text-base text-[#FAF7F0] placeholder:text-[#787268] transition-colors"
+                    className="min-h-[48px] w-full border border-[#D4AB48]/35 bg-[#141418] px-4 py-3 text-base text-[#FFFFFF] placeholder:text-[#787268] transition-colors"
                   />
                   <p id="booking-name-error" className="field-error">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -327,13 +308,12 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   </p>
                 </div>
 
-                {/* Pickup Location */}
                 <div className="luxury-field flex flex-col">
                   <label
                     htmlFor="booking-pickup"
-                    className="mb-2 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#E7CFA0]"
+                    className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F0CE76]"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-[#D2B47A]" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-[#D4AB48]" aria-hidden="true" />
                     <span>
                       Pickup Location <span aria-hidden="true">*</span>
                     </span>
@@ -350,7 +330,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       syncAriaForElement(e.currentTarget);
                     }}
                     onBlur={(e) => syncAriaForElement(e.currentTarget)}
-                    className="min-h-[48px] w-full border border-[#D2B47A]/30 bg-[#121216] px-4 py-3 text-base text-[#FAF7F0] transition-colors"
+                    className="min-h-[48px] w-full border border-[#D4AB48]/35 bg-[#141418] px-4 py-3 text-base text-[#FFFFFF] transition-colors"
                   >
                     <option value="" disabled>
                       Select pickup location...
@@ -367,13 +347,12 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   </p>
                 </div>
 
-                {/* Drop Location */}
                 <div className="luxury-field flex flex-col">
                   <label
                     htmlFor="booking-drop"
-                    className="mb-2 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#E7CFA0]"
+                    className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F0CE76]"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-[#D2B47A]" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-[#D4AB48]" aria-hidden="true" />
                     <span>
                       Drop Location <span aria-hidden="true">*</span>
                     </span>
@@ -390,7 +369,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       syncAriaForElement(e.currentTarget);
                     }}
                     onBlur={(e) => syncAriaForElement(e.currentTarget)}
-                    className="min-h-[48px] w-full border border-[#D2B47A]/30 bg-[#121216] px-4 py-3 text-base text-[#FAF7F0] transition-colors"
+                    className="min-h-[48px] w-full border border-[#D4AB48]/35 bg-[#141418] px-4 py-3 text-base text-[#FFFFFF] transition-colors"
                   >
                     <option value="" disabled>
                       Select drop location...
@@ -407,13 +386,12 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   </p>
                 </div>
 
-                {/* Travel Date */}
                 <div className="luxury-field flex flex-col">
                   <label
                     htmlFor="booking-travel-date"
-                    className="mb-2 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#E7CFA0]"
+                    className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F0CE76]"
                   >
-                    <Calendar className="h-3.5 w-3.5 text-[#D2B47A]" aria-hidden="true" />
+                    <Calendar className="h-3.5 w-3.5 text-[#D4AB48]" aria-hidden="true" />
                     <span>
                       Travel Date <span aria-hidden="true">*</span>
                     </span>
@@ -434,7 +412,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       syncAriaForElement(e.currentTarget);
                     }}
                     onBlur={(e) => syncAriaForElement(e.currentTarget)}
-                    className="min-h-[48px] w-full border border-[#D2B47A]/30 bg-[#121216] px-4 py-3 text-base text-[#FAF7F0] [color-scheme:dark] transition-colors"
+                    className="min-h-[48px] w-full border border-[#D4AB48]/35 bg-[#141418] px-4 py-3 text-base text-[#FFFFFF] [color-scheme:dark] transition-colors"
                   />
                   <p id="booking-travel-date-error" className="field-error">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -442,13 +420,12 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   </p>
                 </div>
 
-                {/* Return Date */}
                 <div className="luxury-field flex flex-col">
                   <label
                     htmlFor="booking-return-date"
-                    className="mb-2 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#E7CFA0]"
+                    className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F0CE76]"
                   >
-                    <Calendar className="h-3.5 w-3.5 text-[#D2B47A]" aria-hidden="true" />
+                    <Calendar className="h-3.5 w-3.5 text-[#D4AB48]" aria-hidden="true" />
                     <span>Return Date</span>
                   </label>
                   <input
@@ -466,10 +443,10 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       syncAriaForElement(e.currentTarget);
                     }}
                     onBlur={(e) => syncAriaForElement(e.currentTarget)}
-                    className="min-h-[48px] w-full border border-[#D2B47A]/30 bg-[#121216] px-4 py-3 text-base text-[#FAF7F0] [color-scheme:dark] transition-colors"
+                    className="min-h-[48px] w-full border border-[#D4AB48]/35 bg-[#141418] px-4 py-3 text-base text-[#FFFFFF] [color-scheme:dark] transition-colors"
                   />
                   <span className="mt-1.5 text-[11px] text-[#9D9689]">
-                    Leave blank for one-way airport or outstation drops.
+                    Optional for one-way airport or city transfers.
                   </span>
                   <p id="booking-return-date-error" className="field-error">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -480,13 +457,12 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   </p>
                 </div>
 
-                {/* Vehicle Selection */}
                 <div className="luxury-field flex flex-col">
                   <label
                     htmlFor="booking-vehicle"
-                    className="mb-2 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#E7CFA0]"
+                    className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F0CE76]"
                   >
-                    <Car className="h-3.5 w-3.5 text-[#D2B47A]" aria-hidden="true" />
+                    <Car className="h-3.5 w-3.5 text-[#D4AB48]" aria-hidden="true" />
                     <span>
                       Vehicle Selection <span aria-hidden="true">*</span>
                     </span>
@@ -507,7 +483,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       syncAriaForElement(e.currentTarget);
                     }}
                     onBlur={(e) => syncAriaForElement(e.currentTarget)}
-                    className="min-h-[48px] w-full border border-[#D2B47A]/30 bg-[#121216] px-4 py-3 text-base text-[#FAF7F0] transition-colors"
+                    className="min-h-[48px] w-full border border-[#D4AB48]/35 bg-[#141418] px-4 py-3 text-base text-[#FFFFFF] transition-colors"
                   >
                     {VEHICLE_OPTIONS.map((v) => (
                       <option key={v.value} value={v.value}>
@@ -517,17 +493,16 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   </select>
                   <p id="booking-vehicle-error" className="field-error">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>Please select a vehicle from our fleet.</span>
+                    <span>Please select a vehicle.</span>
                   </p>
                 </div>
 
-                {/* Passenger Count */}
                 <div className="luxury-field flex flex-col">
                   <label
                     htmlFor="booking-passengers"
-                    className="mb-2 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#E7CFA0]"
+                    className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F0CE76]"
                   >
-                    <Users className="h-3.5 w-3.5 text-[#D2B47A]" aria-hidden="true" />
+                    <Users className="h-3.5 w-3.5 text-[#D4AB48]" aria-hidden="true" />
                     <span>
                       Passenger Count <span aria-hidden="true">*</span>
                     </span>
@@ -557,11 +532,10 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       );
                       syncAriaForElement(e.currentTarget);
                     }}
-                    className="min-h-[48px] w-full border border-[#D2B47A]/30 bg-[#121216] px-4 py-3 text-base text-[#FAF7F0] transition-colors"
+                    className="min-h-[48px] w-full border border-[#D4AB48]/35 bg-[#141418] px-4 py-3 text-base text-[#FFFFFF] transition-colors"
                   />
                   <span id="booking-pax-hint" className="mt-1.5 text-[11px] text-[#9D9689]">
-                    Selected edition seats up to {selectedVehicleObj.maxPassengers} passengers
-                    (+ driver).
+                    Capacity: up to {selectedVehicleObj.maxPassengers} passengers (+ driver).
                   </span>
                   <p id="booking-pax-error" className="field-error">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -573,38 +547,33 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                 </div>
               </div>
 
-              <button
-                type="submit"
-                className="flex min-h-[54px] w-full items-center justify-center gap-3 bg-[#D2B47A] px-6 py-4 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#09090B] transition-all duration-300 hover:bg-[#E7CFA0]"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <button type="submit" className="btn-template-gold w-full py-4 text-sm">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Send Booking Enquiry via WhatsApp</span>
               </button>
             </form>
 
-            {/* Transparent Dispatch Helper if popup blocked */}
             {submittedUrl && (
               <div
                 role="status"
-                className="mt-6 border border-[#D2B47A]/40 bg-[#121216] p-5 space-y-3"
+                className="mt-6 border border-[#D4AB48]/45 bg-[#141418] p-5 space-y-3"
               >
                 <div className="flex items-start gap-3">
                   <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#D2B47A]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#D4AB48]"
                     aria-hidden="true"
                   />
                   <div className="space-y-1">
-                    <p className="text-sm font-semibold text-[#FAF7F0]">
+                    <p className="text-sm font-semibold text-[#FFFFFF]">
                       WhatsApp Message Ready for Dispatch
                     </p>
                     <p className="text-xs text-[#9D9689]">
-                      If WhatsApp did not open automatically in a new tab, use the direct
-                      link below to send your enquiry to {BRAND.phoneDisplay}.
+                      Use the direct link below if WhatsApp did not open automatically.
                     </p>
                   </div>
                 </div>
 
-                <pre className="overflow-x-auto whitespace-pre-wrap border border-white/10 bg-[#09090B] p-3.5 font-mono text-xs text-[#D8D2C5]">
+                <pre className="overflow-x-auto whitespace-pre-wrap border border-white/10 bg-[#0B0B0E] p-3.5 font-mono text-xs text-[#D8D2C5]">
                   {submittedMessage}
                 </pre>
 
@@ -612,7 +581,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   href={submittedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 border border-[#D2B47A] px-4 py-2 text-xs font-semibold tracking-[0.12em] uppercase text-[#E7CFA0] hover:bg-[#D2B47A] hover:text-[#09090B] transition-colors"
+                  className="btn-template-ivory text-xs px-4 py-2.5"
                 >
                   <span>Open WhatsApp Chat Now</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
