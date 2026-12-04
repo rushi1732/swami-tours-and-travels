@@ -174,7 +174,11 @@ export function FleetSection({
                       fill
                       sizes="(max-width: 1024px) 100vw, 58vw"
                       loading="lazy"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                      className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] ${
+                        vehicle.id.startsWith("traveller")
+                          ? "object-[50%_58%]"
+                          : "object-center"
+                      }`}
                     />
                     <div
                       aria-hidden="true"

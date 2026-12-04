@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutGroup, motion } from "motion/react";
 import { Menu, Phone, X, MessageCircle, ArrowUpRight, MapPin } from "lucide-react";
 import { BRAND, NAV_LINKS } from "@/data/travelData";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { BrandMark } from "./BrandMark";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -63,7 +63,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full">
-        {/* Top Heritage Gold Bar (inspired by template up-box) */}
+        {/* Top Heritage Gold Bar */}
         <div
           className={`transition-all duration-300 ${
             scrolled ? "hidden" : "block"
@@ -96,11 +96,10 @@ export function Navbar() {
               </a>
             </div>
           </div>
-          {/* Iconic Template Checkered Band */}
           <div className="chess-strip-ivory" aria-hidden="true" />
         </div>
 
-        {/* Main Navigation Bar (Crisp Ivory -> Sleek Dark Obsidian on Scroll) */}
+        {/* Main Navigation Bar */}
         <div
           className={`transition-all duration-300 ${
             scrolled
@@ -109,44 +108,30 @@ export function Navbar() {
           }`}
         >
           <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
-            {/* Brand Lockup */}
+            {/* Uploaded Official Brand Logo Only (No adjacent text) */}
             <Link
               href="/"
-              className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-[#D4AB48]"
+              aria-label={`${BRAND.name} Home`}
+              className={`group inline-flex items-center transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#D4AB48] ${
+                scrolled ? "bg-[#FAF7F0] px-2.5 py-1 shadow-sm" : "py-1"
+              }`}
             >
-              <BrandMark
-                size={36}
-                className={`transition-transform duration-300 group-hover:scale-105 ${
-                  scrolled ? "text-[#D4AB48]" : "text-[#C59B38]"
-                }`}
+              <Image
+                src="/images/swami-logo.png"
+                alt={BRAND.name}
+                width={185}
+                height={67}
+                priority
+                className="h-11 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
               />
-              <div className="flex flex-col">
-                <span
-                  className={`font-serif text-base sm:text-xl font-bold tracking-[0.06em] uppercase leading-none ${
-                    scrolled ? "text-[#FAF7F0]" : "text-[#2A2620]"
-                  }`}
-                >
-                  {BRAND.name}
-                </span>
-                <span
-                  className={`mt-1 font-mono text-[10px] tracking-[0.16em] uppercase ${
-                    scrolled ? "text-[#D4AB48]" : "text-[#8A6D29]"
-                  }`}
-                >
-                  {BRAND.tagline}
-                </span>
-              </div>
             </Link>
 
-            {/* Desktop Menu with Template Vertical Pipe Separators */}
+            {/* Desktop Menu (Without Home tab — Logo navigates to Home) */}
             <LayoutGroup id="primary-desktop-nav">
               <nav aria-label="Primary" className="hidden lg:flex items-center">
                 <ul className="flex items-center">
                   {NAV_LINKS.map((item, idx) => {
-                    const isActive =
-                      item.href === "/"
-                        ? pathname === "/"
-                        : pathname.startsWith(item.href);
+                    const isActive = pathname.startsWith(item.href);
 
                     return (
                       <li
@@ -241,17 +226,20 @@ export function Navbar() {
         <div className="nav-drawer-sheet flex flex-col justify-between p-6">
           <div>
             <div className="flex items-center justify-between border-b border-[#D4AB48]/25 pb-5">
-              <div className="flex items-center gap-3">
-                <BrandMark size={30} className="text-[#D4AB48]" />
-                <div>
-                  <p className="font-serif text-sm font-bold tracking-[0.1em] uppercase text-[#FAF7F0]">
-                    {BRAND.name}
-                  </p>
-                  <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#D4AB48]">
-                    {BRAND.tagline}
-                  </p>
-                </div>
-              </div>
+              <Link
+                href="/"
+                onClick={closeDrawer}
+                aria-label={`${BRAND.name} Home`}
+                className="bg-[#FAF7F0] px-2.5 py-1.5"
+              >
+                <Image
+                  src="/images/swami-logo.png"
+                  alt={BRAND.name}
+                  width={150}
+                  height={55}
+                  className="h-10 w-auto object-contain"
+                />
+              </Link>
               <button
                 type="button"
                 onClick={closeDrawer}
@@ -266,10 +254,7 @@ export function Navbar() {
             <nav aria-label="Mobile primary" className="mt-6">
               <ul className="space-y-1">
                 {NAV_LINKS.map((item) => {
-                  const isActive =
-                    item.href === "/"
-                      ? pathname === "/"
-                      : pathname.startsWith(item.href);
+                  const isActive = pathname.startsWith(item.href);
 
                   return (
                     <li key={item.href}>

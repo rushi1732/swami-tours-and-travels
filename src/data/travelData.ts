@@ -13,12 +13,16 @@ export const BRAND = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
   { label: "Our Fleet", href: "/fleet" },
   { label: "Destinations", href: "/destinations" },
   { label: "Tour Packages", href: "/packages" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
+] as const;
+
+export const FOOTER_LINKS = [
+  { label: "Home", href: "/" },
+  ...NAV_LINKS,
 ] as const;
 
 export interface FleetVehicle {

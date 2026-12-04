@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { MapPin, Phone, MessageCircle, Navigation } from "lucide-react";
-import { BRAND, NAV_LINKS } from "@/data/travelData";
+import { BRAND, FOOTER_LINKS } from "@/data/travelData";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
@@ -66,7 +66,7 @@ export function Footer() {
           </p>
 
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
-            {NAV_LINKS.map((item) => (
+            {FOOTER_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
