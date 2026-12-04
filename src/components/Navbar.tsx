@@ -24,7 +24,12 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 44);
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        if (!prev && y > 60) return true;
+        if (prev && y < 24) return false;
+        return prev;
+      });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -62,60 +67,59 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full">
-        {/* Top Heritage Gold Bar */}
-        <div
-          className={`transition-all duration-300 ${
-            scrolled ? "hidden" : "block"
-          } bg-[#D9B14A] text-[#0B0B0E]`}
-        >
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-10 text-xs">
+      {/* Top Heritage Gold Utility Strip (scrolls naturally out of flow so sticky header height never jumps) */}
+      <div
+        role="region"
+        aria-label="Quick contact bar"
+        className="w-full bg-[#D9B14A] text-[#0B0B0E]"
+      >
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-10 text-xs">
+          <a
+            href={BRAND.phoneHref}
+            className="inline-flex items-center gap-2 font-serif text-sm sm:text-base font-bold tracking-[0.06em] uppercase text-[#FFFFFF] hover:text-[#0B0B0E] transition-colors"
+          >
+            <span className="text-[#0B0B0E]/80 font-sans text-[11px] tracking-[0.14em]">
+              PHONE:
+            </span>
+            <span>{BRAND.phoneDisplay}</span>
+          </a>
+
+          <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.12em]">
+            <span className="hidden md:inline-flex items-center gap-1.5 text-[#0B0B0E]/85">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Shringartali, Guhagar, Ratnagiri</span>
+            </span>
             <a
-              href={BRAND.phoneHref}
-              className="inline-flex items-center gap-2 font-serif text-sm sm:text-base font-bold tracking-[0.06em] uppercase text-[#FFFFFF] hover:text-[#0B0B0E] transition-colors"
+              href={quickWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#FFFFFF] hover:text-[#0B0B0E] transition-colors"
             >
-              <span className="text-[#0B0B0E]/80 font-sans text-[11px] tracking-[0.14em]">
-                PHONE:
-              </span>
-              <span>{BRAND.phoneDisplay}</span>
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>WhatsApp Dispatch</span>
             </a>
-
-            <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.12em]">
-              <span className="hidden md:inline-flex items-center gap-1.5 text-[#0B0B0E]/85">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Shringartali, Guhagar, Ratnagiri</span>
-              </span>
-              <a
-                href={quickWhatsApp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#FFFFFF] hover:text-[#0B0B0E] transition-colors"
-              >
-                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>WhatsApp Dispatch</span>
-              </a>
-            </div>
           </div>
-          <div className="chess-strip-ivory" aria-hidden="true" />
         </div>
+        <div className="chess-strip-ivory" aria-hidden="true" />
+      </div>
 
-        {/* Main Navigation Bar */}
-        <div
-          className={`transition-all duration-300 ${
-            scrolled
-              ? "bg-[#0B0B0E]/95 backdrop-blur-md text-[#FAF7F0] border-b border-[#D4AB48]/30 shadow-[0_14px_38px_rgba(0,0,0,0.45)]"
-              : "bg-[#FFFFFF] text-[#151412] border-b border-[#D4AB48]/35"
-          }`}
-        >
-          <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
-            {/* Uploaded Official Brand Logo Only (No adjacent text) */}
-            <Link
-              href="/"
-              aria-label={`${BRAND.name} Home`}
-              className={`group inline-flex items-center transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#D4AB48] ${
-                scrolled ? "bg-[#FAF7F0] px-2.5 py-1 shadow-sm" : "py-1"
-              }`}
-            >
+      {/* Constant-height Sticky Header (zero reflow, zero flicker on scroll) */}
+      <header
+        className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
+          scrolled
+            ? "bg-[#0B0B0E]/95 backdrop-blur-md text-[#FAF7F0] border-b border-[#D4AB48]/30 shadow-[0_14px_38px_rgba(0,0,0,0.45)]"
+            : "bg-[#FFFFFF] text-[#151412] border-b border-[#D4AB48]/35"
+        }`}
+      >
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
+          {/* Uploaded Official Brand Logo Only */}
+          <Link
+            href="/"
+            aria-label={`${BRAND.name} Home`}
+            className={`group inline-flex items-center px-2.5 py-1 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#D4AB48] ${
+              scrolled ? "bg-[#FAF7F0] shadow-sm" : "bg-transparent"
+            }`}
+          >
               <Image
                 src="/images/swami-logo.png"
                 alt={BRAND.name}
@@ -207,7 +211,6 @@ export function Navbar() {
               </button>
             </div>
           </div>
-        </div>
       </header>
 
       {/* Native Top-Layer Mobile Drawer */}
