@@ -316,14 +316,18 @@ export function DestinationsSection({
           </div>
         </div>
 
-        {!isStandalonePage && (
-          <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          {!isStandalonePage && (
             <Link href="/destinations" className="btn-template-gold px-7 py-3 text-sm">
               <span>Explore Full Route Network</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </div>
-        )}
+          )}
+          <Link href="/routes" className="btn-template-ivory border border-[#D4AB48]/50 px-7 py-3 text-sm">
+            <span>Browse All City-to-City Routes</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

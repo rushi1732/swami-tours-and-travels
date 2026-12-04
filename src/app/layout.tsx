@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Tinos, Cormorant_Garamond, Manrope, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { BRAND } from "@/data/travelData";
+import { SITE_URL, buildTravelAgencyJsonLd } from "@/lib/seo";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Preloader } from "@/components/Preloader";
 import { Navbar } from "@/components/Navbar";
@@ -45,28 +46,34 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://swamitoursandtravels.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BRAND.name} | Premium Car & Tempo Traveller Rentals in Konkan, Maharashtra & Goa`,
+    default: `${BRAND.name} | Car & Tempo Traveller Rental in Guhagar, Ratnagiri, Mumbai & Pune`,
     template: `%s | ${BRAND.name}`,
   },
   description:
-    "SWAMI TOURS & TRAVELS — Your Journey. Our Responsibility. Luxury car & Tempo Traveller rentals from Guhagar, Chiplun, Ratnagiri, Mumbai & Pune across Maharashtra and Goa. Airport transfers and curated tour packages.",
+    "SWAMI TOURS & TRAVELS — Your Journey. Our Responsibility. Premium Ertiga (₹16/km), WagonR (₹14/km) & Force Tempo Traveller (20+1 & 26+1) rentals in Guhagar, Chiplun, Ratnagiri, Mumbai, Pune & Goa. Mumbai & Pune Airport transfers.",
+  alternates: {
+    canonical: SITE_URL,
+  },
   keywords: [
     "Swami Tours and Travels",
+    "Swami Tours Guhagar",
     "Guhagar car rental",
     "Shringartali travel agency",
-    "Ratnagiri taxi service",
-    "Chiplun Ertiga rental",
-    "Tempo Traveller Maharashtra",
+    "Ratnagiri car rental",
+    "Chiplun cab service",
+    "Tempo Traveller on rent Ratnagiri",
+    "Ertiga on rent Guhagar",
     "Mumbai Airport to Guhagar cab",
-    "Pune Airport cab Konkan",
+    "Pune Airport to Ratnagiri cab",
     "Ashtavinayak Yatra package",
     "Mahabaleshwar Goa tour Guhagar",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
+    url: SITE_URL,
     siteName: BRAND.name,
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description:
@@ -90,7 +97,16 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({
@@ -98,45 +114,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "TravelAgency"],
-    name: BRAND.name,
-    slogan: BRAND.tagline,
-    description:
-      "Trusted car and Tempo Traveller rental service based in Shringartali, Guhagar, Ratnagiri serving Konkan, Mumbai, Pune, Maharashtra, and Goa.",
-    telephone: "+91-70838-08483",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Shringartali, Guhagar",
-      addressLocality: "Guhagar",
-      addressRegion: "Ratnagiri, Maharashtra",
-      postalCode: "415721",
-      addressCountry: "IN",
-    },
-    areaServed: [
-      "Guhagar",
-      "Chiplun",
-      "Ratnagiri",
-      "Mumbai",
-      "Navi Mumbai",
-      "Thane",
-      "Dombivli",
-      "Kalyan",
-      "Badlapur",
-      "Pune",
-      "Satara",
-      "Kolhapur",
-      "Pandharpur",
-      "Solapur",
-      "Goa",
-      "Malvan",
-      "Alibag",
-      "Shirdi",
-    ],
-    hasMap: BRAND.mapsDirectionsUrl,
-    priceRange: "₹14/km - ₹35/km",
-  };
+  const localBusinessSchema = buildTravelAgencyJsonLd();
 
   return (
     <html

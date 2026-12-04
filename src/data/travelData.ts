@@ -23,6 +23,7 @@ export const NAV_LINKS = [
 export const FOOTER_LINKS = [
   { label: "Home", href: "/" },
   ...NAV_LINKS,
+  { label: "Routes Directory", href: "/routes" },
 ] as const;
 
 export interface FleetVehicle {

@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import React, { Suspense } from "react";
 import { BRAND } from "@/data/travelData";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { BookingSection } from "@/components/BookingSection";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Book Your Ride via WhatsApp",
   description: `Configure your pickup, drop destination, dates, passenger count, and vehicle with ${BRAND.name} and dispatch directly via WhatsApp (${BRAND.phoneDisplay}).`,
-};
+  path: "/book",
+  keywords: ["Book cab Guhagar", "WhatsApp taxi Ratnagiri", "Rent Ertiga Tempo Traveller"],
+});
 
 interface BookPageProps {
   searchParams: Promise<{
@@ -31,8 +34,17 @@ async function BookingPrefillLoader({ searchParams }: BookPageProps) {
 }
 
 export default function BookPage(props: BookPageProps) {
+  const breadcrumbSchema = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Book Now", path: "/book" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <PageHeader
         eyebrow="DIRECT WHATSAPP CONCIERGE"
         title="Book Your"

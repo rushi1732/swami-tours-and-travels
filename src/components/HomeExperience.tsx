@@ -12,6 +12,7 @@ import { PackagesSection } from "./PackagesSection";
 import { BookingPrefill, BookingSection } from "./BookingSection";
 import { AboutSection } from "./AboutSection";
 import { ContactSection } from "./ContactSection";
+import { FaqSection } from "./FaqSection";
 
 export function HomeExperience() {
   const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill>({});
@@ -39,6 +40,7 @@ export function HomeExperience() {
       <BookingSection prefill={bookingPrefill} />
       <AboutSection />
       <ContactSection />
+      <FaqSection />
     </>
   );
 }
